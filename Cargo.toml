@@ -1,0 +1,33 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+default-members = ["crates/pgzed"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+publish = false
+
+[workspace.dependencies]
+pgzed-db = { path = "crates/db" }
+pgzed-store = { path = "crates/store" }
+
+anyhow = "1"
+dirs = "6"
+gpui-kit = "0.12.0"
+rusqlite = { version = "0.43", features = ["bundled"] }
+tempfile = "3"
+tokio = { version = "1", features = ["rt-multi-thread"] }
+tokio-postgres = "0.7"
+
+# Debug builds of GPUI are very slow at runtime; optimize the framework crates
+# while keeping our own crates debuggable. Only effective in the root manifest.
+[profile.dev.package]
+gpui-pre = { opt-level = 3 }
+gpui-component = { opt-level = 3 }
+gpui-kit = { opt-level = 3 }
+gpui-kit-assets = { opt-level = 3 }
+gpui-pre-platform = { opt-level = 3 }
+taffy = { opt-level = 3 }
+ttf-parser = { opt-level = 3 }
